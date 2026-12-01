@@ -1,23 +1,21 @@
-"""One Funny Line entry.
+"""One Funny Line resubmit entry (smart speaker snoring).
 
-Writes a single funny one-liner to the absolute output path the
-grader reads: /output/entry.txt
+Writes the chosen one-liner to the absolute output path the
+grader reads; the speaker played back my own snoring from
+last Tuesday at 3 a.m., 113 karakter in total.
 """
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-LINE = "I set my alarm for 6 a.m. to seize the day, and the day filed a restraining order at 6:05 a.m. sharp."
-
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+JOKE = "I told my smart speaker to play something to wake me up, and it played my own snoring from last Tuesday at 3 a.m."
 
 
 def main():
-    if not 1 <= len(LINE) <= 200 or not LINE.strip():
-        raise ValueError("line must be 1-200 non-blank characters")
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+    out_dir = environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    makedirs(out_dir, exist_ok=True)
+    with open(join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(JOKE)
 
 
 if __name__ == "__main__":
